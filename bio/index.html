@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#171918">
-<meta name="description" content="Lucilius — indie games, design, and DEEP EARTH OUTDOOR.">
-<title>Kim / Lucilius — Links</title>
+<meta name="description" content="Kim Liu — indie games, design, and DEEP EARTH OUTDOOR.">
+<title>Kim Liu — Links</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,sans-serif;background:#171918;color:#f1efe7}
 *{box-sizing:border-box}
@@ -29,13 +29,21 @@ a.card:hover h2{text-decoration:underline;text-underline-offset:.2em}
 a.card:focus-visible{outline:3px solid #fff;outline-offset:4px}
 .action{font-size:.875rem;font-weight:700;margin-top:10px;color:#d7ed8b}
 .feature .action{color:#26331b}
-@media(min-width:560px){.secondary{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
-@media(max-width:559px){.secondary{display:grid;gap:12px}}
+.secondary{display:grid;gap:12px}
+.feature{grid-template-columns:minmax(0,1fr) minmax(86px,38%);align-items:center;align-content:center;gap:16px;padding:clamp(16px,5vw,28px)}
+.feature-copy{display:grid;gap:8px}
+.feature h2{font-size:clamp(1.75rem,7vw,3.6rem)}
+.feature-image{display:grid;place-items:center;width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;background:#26331b18}
+.feature-image.placeholder{border:1px dashed #52683a;color:#354523;font-size:.78rem;text-align:center;padding:8px}
+.card.row{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:16px 18px}
+.card.row h2{font-size:clamp(1rem,4vw,1.25rem)}
+.card.row .action{margin:0;text-align:right}
+.card.row .detail{font-size:.75rem;text-align:right}
 </style>
 </head>
 <body>
 <main>
-<header><h1>Kim /<br>Lucilius</h1><p>Indie games · Design · Outdoor apparel</p></header>
+<header><h1>Kim Liu</h1><p>Indie games · Design · Outdoor apparel</p></header>
 <section id="links" aria-label="Projects and links"></section>
 </main>
 <script>
@@ -43,15 +51,16 @@ a.card:focus-visible{outline:3px solid #fff;outline-offset:4px}
 // Leave a URL empty until the page is ready. Add entries to extraLinks for more websites.
 const latestGame = {
   title: "Alien Raider",
+  image: "", // Add the game image here once it is uploaded.
   description: "A space shooter with boss fights and build-changing upgrades.",
   url: ""
 };
 const projects = [
-  { title: "YiDD Studio", description: "Indie games and playable prototypes.", url: "../#games", action: "Browse games" },
-  { title: "DEEP EARTH OUTDOOR", description: "New Zealand outdoor and streetwear brand.", url: "", action: "Visit the brand" }
+  { title: "Deep Earth Outdoor", url: "", action: "Visit brand" },
+  { title: "YiDD Studio", url: "../#games", action: "Explore games" }
 ];
 const extraLinks = [
-  { title: "Support Kim on PayPal", description: "Support future YiDD Studio games.", url: "", action: "Open PayPal" }
+  { title: "Tip Jar", url: "", action: "Leave a tip" }
 ];
 
 function publicUrl(value) {
@@ -72,13 +81,28 @@ function addText(parent, tag, className, text) {
 function makeCard(entry, feature = false) {
   const url = publicUrl(entry.url);
   const card = document.createElement(url ? "a" : "article");
-  card.className = feature ? "card feature" : "card";
+  card.className = feature ? "card feature" : "card row";
+  const copy = feature ? document.createElement("div") : card;
   if (url) card.href = url;
-  if (feature) addText(card, "p", "label", "New featured game");
-  addText(card, "h2", "", entry.title);
-  if (entry.description) addText(card, "p", "detail", entry.description);
-  if (url && entry.action) addText(card, "p", "action", `${entry.action} ↗`);
-  if (!url) addText(card, "p", "detail", "Link coming soon");
+  if (feature) {
+    copy.className = "feature-copy";
+    card.append(copy);
+    addText(copy, "p", "label", "Newly Featured Game");
+  }
+  addText(copy, "h2", "", entry.title);
+  if (entry.description) addText(copy, "p", "detail", entry.description);
+  if (url && entry.action) addText(copy, "p", "action", `${entry.action} ↗`);
+  if (!url) addText(copy, "p", "detail", "Link coming soon");
+
+  if (feature && entry.image) {
+    const image = document.createElement("img");
+    image.className = "feature-image";
+    image.src = entry.image;
+    image.alt = "";
+    card.append(image);
+  } else if (feature) {
+    addText(card, "div", "feature-image placeholder", "Cover art");
+  }
   return card;
 }
 const links = document.getElementById("links");
