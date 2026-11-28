@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171918">
+<meta name="description" content="Lucilius — indie games, design, and DEEP EARTH OUTDOOR.">
+<title>Kim / Lucilius — Links</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#171918;color:#f1efe7}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#32382d 0%,transparent 55%)}
+main{width:min(100% - 36px,650px);margin:auto;padding:clamp(48px,10vw,112px) 0 48px}
+header{padding-bottom:36px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(3rem,13vw,6rem);line-height:.94;letter-spacing:-.075em}
+header p{color:#bfc5b8;margin-top:18px;font-size:1rem}
+section{display:grid;gap:12px}
+.card{border:1px solid #434740;border-radius:20px;background:#202320;padding:24px;display:grid;gap:7px}
+.feature{min-height:235px;align-content:end;background:linear-gradient(125deg,#d7ed8b,#a9c765);color:#192015;border:0;padding:28px}
+.label{font-weight:700;font-size:.875rem}
+.feature h2{font-size:clamp(2rem,8vw,3.9rem);line-height:1;letter-spacing:-.06em}
+.card:not(.feature) h2{font-size:1.35rem;letter-spacing:-.02em}
+.detail{color:#c0c5bc;line-height:1.5}
+.feature .detail{color:#354523}
+a{color:inherit;text-decoration:none}
+a.card:hover{border-color:#d7ed8b}
+a.card:hover h2{text-decoration:underline;text-underline-offset:.2em}
+a.card:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.action{font-size:.875rem;font-weight:700;margin-top:10px;color:#d7ed8b}
+.feature .action{color:#26331b}
+@media(min-width:560px){.secondary{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+@media(max-width:559px){.secondary{display:grid;gap:12px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Kim /<br>Lucilius</h1><p>Indie games · Design · Outdoor apparel</p></header>
+<section id="links" aria-label="Projects and links"></section>
+</main>
+<script>
+// Edit titles, descriptions, or URLs here. Use a public https:// URL for each destination.
+// Leave a URL empty until the page is ready. Add entries to extraLinks for more websites.
+const latestGame = {
+  title: "Alien Raider",
+  description: "A space shooter with boss fights and build-changing upgrades.",
+  url: ""
+};
+const projects = [
+  { title: "YiDD Studio", description: "Indie games and playable prototypes.", url: "../#games", action: "Browse games" },
+  { title: "DEEP EARTH OUTDOOR", description: "New Zealand outdoor and streetwear brand.", url: "", action: "Visit the brand" }
+];
+const extraLinks = [
+  { title: "Support Kim on PayPal", description: "Support future YiDD Studio games.", url: "", action: "Open PayPal" }
+];
+
+function publicUrl(value) {
+  if (value === "../#games") return value;
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && !url.username && !url.password ? url.href : "";
+  } catch {
+    return "";
+  }
+}
+function addText(parent, tag, className, text) {
+  const element = document.createElement(tag);
+  element.className = className;
+  element.textContent = text;
+  parent.append(element);
+}
+function makeCard(entry, feature = false) {
+  const url = publicUrl(entry.url);
+  const card = document.createElement(url ? "a" : "article");
+  card.className = feature ? "card feature" : "card";
+  if (url) card.href = url;
+  if (feature) addText(card, "p", "label", "New featured game");
+  addText(card, "h2", "", entry.title);
+  if (entry.description) addText(card, "p", "detail", entry.description);
+  if (url && entry.action) addText(card, "p", "action", `${entry.action} ↗`);
+  if (!url) addText(card, "p", "detail", "Link coming soon");
+  return card;
+}
+const links = document.getElementById("links");
+links.append(makeCard({ ...latestGame, action: "Play now" }, true));
+const secondary = document.createElement("div");
+secondary.className = "secondary";
+secondary.append(...projects.map(entry => makeCard(entry)));
+links.append(secondary);
+for (const entry of extraLinks) {
+  links.append(makeCard(entry));
+}
+</script>
+</body>
+</html>
